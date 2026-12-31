@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI・Excel・Webアプリ・業務改善・PC活用で、仕事をもっと楽しく、もっと楽にする実践ノウハウを発信します。">
-  <meta name="theme-color" content="#f97316">
+  <meta name="theme-color" content="#0f172a">
   <title>イセキングのDX日和</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home-polish.css">
+  <link rel="stylesheet" href="css/design-v2.css">
 </head>
 <body　class="js-enabled">
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -129,7 +130,7 @@
   <p class="lead">個人の感覚に頼る作業を減らし、再現性のある仕組みへ。Excel活用・Webツール作成・PCテクニックまで、明日から現場で使える実践ノウハウをお届けします。</p>
   <div class="hero-actions">
     <a class="btn-primary" href="#articles">最新の記事を見る <span>→</span></a>
-    <a class="button secondary" href="#profile" style="color: #94a3b8; border-color: rgba(255,255,255,0.15);">イセキングについて</a>
+    <a class="button secondary" href="#profile">イセキングについて</a>
     <a href="game.html">ミニゲーム</a> <!-- ← この行を追加 -->
   </div>
 </div>
@@ -161,13 +162,22 @@
       <p class="stats-note">※トップページに登録された公開コンテンツから自動集計</p>
     </aside>
   </div>
+  <div class="container hero-strip" aria-label="サイト内カテゴリ">
+    <nav>
+      <a href="#articles">ARTICLES</a>
+      <a href="#apps">APPS</a>
+      <a href="#profile">PROFILE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <span class="strip-place">MATSUYAMA, EHIME — JAPAN</span>
+  </div>
 </section>
 
 <section id="articles" class="section section-soft">
   <div class="container">
     <div class="articles-head fade-in-up">
       <div class="section-heading">
-        <p class="kicker">ARTICLES</p>
+        <p class="kicker"><span class="sec-no">001</span> ARTICLES</p>
         <h2>記事一覧</h2>
         <p>実際に試して分かったことを、フランクにまとめています。</p>
       </div>
@@ -245,7 +255,7 @@
 <section id="apps" class="section">
   <div class="container apps-grid">
     <div class="section-heading fade-in-up">
-      <p class="kicker">CREATIONS</p>
+      <p class="kicker"><span class="sec-no">002</span> CREATIONS</p>
       <h2>作ったものから学んだこと</h2>
       <p>個人開発や試作を通じて得た、設計・改善・公開方法の知見も発信します。</p>
     </div>
@@ -284,7 +294,7 @@
       <img class="profile-photo" src="images/profile.jpg" alt="イセキングをエリザベス女王風に表現したAI生成プロフィール画像">
     </div>
     <div class="profile-content">
-      <p class="kicker">ABOUT</p>
+      <p class="kicker"><span class="sec-no">003</span> ABOUT</p>
       <h2>どうも、イセキングです。</h2>
       <p class="profile-lead">AI・Excel・Webアプリを使いながら、「仕事をもっと楽しく、もっと楽にする仕組みづくり」を日々実践しています。</p>
       <p>以前は、医療用システムを開発している企業でSEとして働いていました。システムを導入するときの支援から、導入後の運用・保守まで、一貫してサポートしてきました。</p>
@@ -320,6 +330,7 @@
 <section id="contact" class="section contact-section">
   <div class="container contact-card card fade-in-up">
     <span class="mail-icon">✉</span>
+    <p class="kicker"><span class="sec-no">004</span> CONTACT</p>
     <h2>仕事を楽にするアイデアを、<br>一緒に広げませんか？</h2>
     <p>記事の感想、取り上げてほしいテーマ、研修・セミナーに関するご相談はこちらから。</p>
     <a class="btn-primary disabled" href="#" aria-disabled="true" style="opacity:0.6; cursor:not-allowed;">お問い合わせ先は準備中</a>

@@ -1,0 +1,253 @@
+/* ==========================================================================
+   デザイン刷新 v2（2026-12-31）
+   参考: Xで見た Astra 風デザイン紹介動画
+   - 白〜淡青グラデーション＋黒を基調に、アクセントは青1色に統一
+   - 太い大きな見出し、セクション番号（001 / 002 / 003）
+   - カードの番号表示・ホバー浮き上がり、スクロールでの出現
+   - shadcn 風のピル型ボタン
+   ビルドなし（素のCSS）で再現する。style.css / home-polish.css の後に読む。
+   ========================================================================== */
+
+:root {
+  --v2-ink: #0f172a;
+  --v2-accent: #2563eb;
+  --v2-accent-dark: #1d4ed8;
+  --v2-sky-1: #dbeafe;
+  --v2-sky-2: #eff6ff;
+  --v2-line: #dbe3ee;
+  --v2-radius: 24px;
+}
+
+body {
+  background: linear-gradient(180deg, var(--v2-sky-2) 0, #ffffff 480px);
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--v2-line);
+}
+.brand-mark {
+  background: var(--v2-ink);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+}
+.global-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.global-nav a:hover {
+  background: var(--v2-ink);
+  color: #ffffff;
+}
+
+/* ---------- ヒーロー ---------- */
+.hero {
+  background:
+    radial-gradient(640px 320px at 88% -60px, rgba(37, 99, 235, 0.20), transparent 70%),
+    linear-gradient(155deg, var(--v2-sky-1) 0%, var(--v2-sky-2) 42%, #ffffff 78%);
+  border-bottom: 1px solid var(--v2-line);
+}
+.hero-copy .eyebrow {
+  display: inline-block;
+  padding: 7px 16px;
+  border: 1.5px solid var(--v2-ink);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--v2-ink);
+  font-size: 12px;
+}
+.hero-copy h1 {
+  font-size: clamp(38px, 5.6vw, 64px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.hero-copy .lead { color: #3c4a61; }
+
+/* ヒーロー下部のカテゴリ帯（動画の BROWSE · INSTALL · PROMPT · SHIP 風） */
+.hero-strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px 26px;
+  border-top: 1.5px solid var(--v2-ink);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--v2-ink);
+}
+.hero-strip nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.hero-strip a:hover { color: var(--v2-accent); }
+.hero-strip .strip-place { color: #64748b; letter-spacing: 0.12em; }
+
+/* ---------- ボタン（ピル型に統一） ---------- */
+.btn-primary, .button.primary, .button.secondary, .btn-secondary {
+  border-radius: 999px !important;
+}
+.btn-primary, .button.primary {
+  background: var(--v2-ink);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+}
+.btn-primary:hover, .button.primary:hover {
+  background: var(--v2-accent);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+}
+.hero-actions .btn-secondary, .hero-actions .button.secondary {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1.5px solid var(--v2-ink) !important;
+  color: var(--v2-ink) !important;
+}
+.hero-actions .btn-secondary:hover, .hero-actions .button.secondary:hover {
+  background: var(--v2-ink) !important;
+  color: #ffffff !important;
+}
+.hero-actions > a[href="game.html"] {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--v2-accent);
+  align-self: center;
+}
+.hero-actions > a[href="game.html"]:hover { text-decoration: underline; }
+
+/* ---------- ステータスパネル（黒カード） ---------- */
+.stats-panel {
+  background: var(--v2-ink) !important;
+  border-color: var(--v2-ink) !important;
+  color: #ffffff;
+  border-radius: var(--v2-radius);
+  box-shadow: 0 24px 44px -18px rgba(15, 23, 42, 0.5) !important;
+}
+.stats-panel .stats-label { color: #93c5fd; }
+.stats-panel .stats-heading h2 { color: #ffffff !important; }
+.stats-panel .stats-heading p { color: #cbd5e1 !important; }
+.stats-panel .stat-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.stats-panel .stat-number { color: #ffffff; }
+.stats-panel .stat-unit { color: #e2e8f0; }
+.stats-panel .stat-card strong { color: #94a3b8; }
+.stats-panel .stats-note { color: #7d8aa0; }
+
+/* ---------- セクション見出し（番号付き） ---------- */
+.section { padding: 96px 0; }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--v2-ink);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+}
+.kicker .sec-no {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--v2-ink);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.section-heading h2, .profile-grid h2 {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-size: clamp(32px, 4.4vw, 46px);
+}
+
+/* ---------- 記事カード（番号＋浮き上がり） ---------- */
+.article-grid { counter-reset: article-card; }
+.article-card {
+  position: relative;
+  border-radius: var(--v2-radius);
+  border-color: var(--v2-line);
+  overflow: hidden;
+}
+.article-card::before {
+  counter-increment: article-card;
+  content: counter(article-card, decimal-leading-zero);
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 2;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--v2-ink);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--v2-line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.article-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 38px -14px rgba(15, 23, 42, 0.22);
+  border-color: var(--v2-ink);
+}
+.article-card a { color: var(--v2-ink); }
+.article-card a:hover { color: var(--v2-accent); text-decoration: none; }
+.search input { border-radius: 999px; }
+.filter-btn { border-radius: 999px; font-weight: 700; }
+.filter-btn.active { background: var(--v2-ink); border-color: var(--v2-ink); }
+
+/* ---------- 作ったもの ---------- */
+.creation { border-radius: var(--v2-radius); }
+.creation > span {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--v2-ink);
+  border-bottom: 4px solid var(--v2-accent);
+  line-height: 1.1;
+  align-self: flex-start;
+}
+
+/* ---------- プロフィール / お問い合わせ ---------- */
+.profile-photo-wrap { border-radius: 28px; }
+.tags span { background: #ffffff; }
+.contact-card {
+  background:
+    radial-gradient(520px 260px at 85% -40px, rgba(37, 99, 235, 0.45), transparent 70%),
+    var(--v2-ink);
+  border-radius: 28px;
+}
+.contact-card .kicker { color: #93c5fd; }
+.contact-card .kicker .sec-no { background: #ffffff; color: var(--v2-ink); }
+.contact-card .btn-primary {
+  background: #ffffff;
+  color: var(--v2-ink) !important;
+  box-shadow: none;
+}
+.contact-card .btn-primary:hover { background: var(--v2-sky-1); }
+
+/* ---------- スクロール出現 ---------- */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in-up.is-visible, .fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .section { padding: 64px 0; }
+  .hero-strip { letter-spacing: 0.1em; gap: 8px 16px; }
+  .hero-strip nav { gap: 8px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up { opacity: 1; transform: none; transition: none; }
+  .article-card:hover, .card:hover { transform: none; }
+}
