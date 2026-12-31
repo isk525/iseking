@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 // タイピングアニメーション処理
-  const line1Text = "勘と根性を排除する。";
+  const line1Text = "勘と根性は捨てる。";
   const line2Text = "ツールとロジックで";
   const line3Text = "仕事を軽くする。";
 
