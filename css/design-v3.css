@@ -392,3 +392,29 @@ footer small { color: var(--v3-faint); }
   .blob-one, .blob-two { animation: none; }
   .card:hover, .article-card:hover { transform: none; }
 }
+
+/* ==========================================================================
+   v3.1 実機確認後の修正（2026-12-31）
+   1. グラデーション文字: タイピングJSが .hero-accent の span を消すため、
+      3行目の .hero-line 自体にグラデーションを適用する
+   2. 副ボタン: 背後のコードチップが透けないよう背景を不透明寄りに
+   3. スマホの記事カード: 抜粋を3行までに制限し、カバーを低くして縦を短く
+   ========================================================================== */
+.hero-copy h1 .hero-line:nth-child(3) {
+  background: var(--v3-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.button.secondary, .hero-actions .btn-secondary {
+  background: rgba(10, 16, 32, 0.92) !important;
+}
+@media (max-width: 640px) {
+  .article-card .article-cover { height: 64px; }
+  .article-card p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
