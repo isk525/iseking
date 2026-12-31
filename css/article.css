@@ -386,7 +386,7 @@
 
 /* ==========================================================================
    スマホ可読性 v2（記事本文）2026-12-31
-   - 本文を 15px → 17px に拡大し、色を濃く
+   - 本文を 15px → 16px に拡大し、色を濃く（17px案は見える量が減るため16pxで様子見、2026-12-31 ゆた判断）
    - タイトル・見出しをスマホ向けサイズに、余白を詰めて読み進めやすく
    - 画像・表・コードのはみ出し防止
    ========================================================================== */
@@ -431,12 +431,12 @@
   }
   .article-content { padding: 26px 19px 42px !important; border-radius: 18px; }
   .article-content p {
-    font-size: 17px;
-    line-height: 1.9;
+    font-size: 16px;
+    line-height: 1.85;
     color: #1e293b;
     margin-bottom: 1.4em;
   }
-  .article-content > p:first-of-type { font-size: 17.5px; }
+  .article-content > p:first-of-type { font-size: 16.5px; }
   .article-content h2 {
     font-size: 21px;
     line-height: 1.55;
