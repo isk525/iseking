@@ -251,3 +251,11 @@ body {
   .fade-in-up { opacity: 1; transform: none; transition: none; }
   .article-card:hover, .card:hover { transform: none; }
 }
+
+/* ヒーローのボタン行: スマホで「イセキングについて」と「ミニゲーム」が詰まって見えたため間隔を確保 */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
