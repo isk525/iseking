@@ -259,3 +259,31 @@ body {
   gap: 12px;
   align-items: center;
 }
+
+/* ==========================================================================
+   スマホ可読性 v2.1（記事一覧）
+   - カードの二重余白（.card 28px + .article-body 24px）を解消して本文幅を確保
+   - カバー画像の高さを下げ、文字サイズを上げて一覧を短く・読みやすく
+   ========================================================================== */
+.article-card.card { padding: 0; }
+.article-card .article-body { padding: 22px 24px 24px; }
+
+@media (max-width: 640px) {
+  .article-grid { gap: 16px; margin-top: 24px; }
+  .article-card .article-cover { height: 64px !important; }
+  .article-card .article-cover span { width: 44px; height: 44px; border-radius: 12px; font-size: 16px; }
+  .article-card .article-body { padding: 16px 18px 18px; }
+  .article-card h3 { font-size: 17px; line-height: 1.55; margin-bottom: 8px; }
+  .article-card p { font-size: 15px; line-height: 1.75; color: #3c4a61; margin-bottom: 14px; }
+  .article-card .meta { font-size: 12px; margin-bottom: 10px; }
+  .article-card .article-body > a {
+    display: inline-flex; align-items: center; min-height: 40px;
+    padding: 6px 14px; margin-left: -14px;
+    font-size: 15px; color: var(--v2-accent);
+  }
+  .article-card::before { top: 10px; left: 12px; font-size: 11px; padding: 2px 8px; }
+  .articles-head .section-heading p { font-size: 15px; line-height: 1.7; }
+  .category-filter { gap: 6px; margin-top: 18px; margin-bottom: 18px; }
+  .filter-btn { padding: 8px 14px; font-size: 13px; }
+  .search input { height: 50px; font-size: 16px; } /* 16px未満だとiOSで自動ズームする */
+}

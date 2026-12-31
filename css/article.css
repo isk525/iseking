@@ -383,3 +383,71 @@
     padding: 28px 18px 40px !important; /* スマホ時の余白を詰めて幅いっぱいに表示 */
   }
 }
+
+/* ==========================================================================
+   スマホ可読性 v2（記事本文）2026-12-31
+   - 本文を 15px → 17px に拡大し、色を濃く
+   - タイトル・見出しをスマホ向けサイズに、余白を詰めて読み進めやすく
+   - 画像・表・コードのはみ出し防止
+   ========================================================================== */
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 24px auto;
+  border-radius: 14px;
+}
+.article-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.article-content pre, .article-content code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.article-content h3 {
+  margin: 40px 0 16px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #0f172a;
+}
+
+@media (max-width: 680px) {
+  .article-hero { padding: 40px 0 34px; }
+  .article-hero h1 {
+    font-size: clamp(26px, 7.6vw, 34px) !important;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    margin: 18px 0 12px;
+  }
+  .article-subtitle { font-size: 15.5px; line-height: 1.85; }
+  .article-meta { font-size: 12.5px; margin-top: 20px; gap: 12px; }
+  .article-layout {
+    width: calc(100% - 20px) !important;
+    padding: 28px 0 64px;
+  }
+  .article-content { padding: 26px 19px 42px !important; border-radius: 18px; }
+  .article-content p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #1e293b;
+    margin-bottom: 1.4em;
+  }
+  .article-content > p:first-of-type { font-size: 17.5px; }
+  .article-content h2 {
+    font-size: 21px;
+    line-height: 1.55;
+    margin: 46px 0 18px;
+    padding-bottom: 10px;
+  }
+  .article-content h3 { font-size: 18px; margin-top: 34px; }
+  .article-content ul { padding: 16px 16px 16px 14px; margin: 20px 0 24px; }
+  .article-content li { font-size: 16px; line-height: 1.8; }
+  .article-summary { padding: 20px 18px; margin-bottom: 36px; }
+  .point-box { font-size: 17px; padding: 20px 18px; line-height: 1.75; }
+  .mission-box { font-size: 22px; padding: 30px 16px; }
+  .article-home-button { min-height: 52px; width: 100%; }
+}
