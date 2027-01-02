@@ -381,6 +381,20 @@
     .howto-box summary { cursor: pointer; font-weight: 800; color: #7dd3fc; }
     .howto-box ol { margin: 8px 0 4px; padding-left: 20px; }
     .howto-box li { margin-bottom: 4px; }
+
+    .line-status {
+      margin-top: 10px; display: grid; gap: 6px; text-align: left;
+    }
+    .line-status .ls-row {
+      display: flex; justify-content: space-between; gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(148,184,255,0.18);
+      border-radius: 8px; padding: 7px 12px;
+      font-size: 0.88rem; color: #c9dcf5;
+    }
+    .line-status .ls-row.is-ok { border-color: rgba(34,197,94,0.55); color: #bbf7d0; }
+    .line-status .ls-row.is-off { border-color: rgba(239,68,68,0.55); color: #fecaca; }
+    .line-status .ls-diff { font-weight: 900; }
 </style>
 </head>
 <body>
@@ -457,6 +471,7 @@
         </div>
 
         <div id="candidate-info" class="candidate-box">マスをタップすると、入力候補の数字が表示されます</div>
+        <div id="line-status" class="line-status"></div>
 
         <!-- テンキーパッド -->
         <div class="keypad" id="matrix-keypad"></div>
@@ -696,6 +711,7 @@
       selectedCell = null;
       document.getElementById('matrix-stats').innerText = '';
       document.getElementById('clear-banner').hidden = true;
+      document.getElementById('line-status').innerHTML = '';
       document.getElementById('candidate-info').innerText = 'マスをタップすると、入力候補の数字が表示されます';
       renderKeypad();
       renderMatrixBoard();
@@ -938,9 +954,28 @@
       info.innerText = '空きマスがありません。行・列チェックで確認してみましょう。';
     }
 
-    function checkMatrixLines() {
-      let isAnyCorrect = false;
+    function renderLineStatus() {
+      const box = document.getElementById('line-status');
+      const lines = matrixLines();
+      let html = '';
+      lines.forEach(L => {
+        const filled = L.cells.length - L.empty.length;
+        if (L.empty.length === 0) {
+          const diff = L.target - L.sum;
+          if (diff === 0) {
+            html += '<div class="ls-row is-ok"><span>' + L.label + '</span><span>' + L.sum + ' / ' + L.target + '</span><span class="ls-diff">✓ 合ってます</span></div>';
+          } else {
+            html += '<div class="ls-row is-off"><span>' + L.label + '</span><span>' + L.sum + ' / ' + L.target + '</span><span class="ls-diff">' + (diff > 0 ? 'あと ' + diff + ' 足りない' : (-diff) + ' オーバー') + '</span></div>';
+          }
+        } else {
+          html += '<div class="ls-row"><span>' + L.label + '</span><span>入力中 ' + L.sum + ' / ' + L.target + '</span><span class="ls-diff">残り ' + L.empty.length + ' マス</span></div>';
+        }
+      });
+      box.innerHTML = html;
+    }
 
+    function checkMatrixLines() {
+      // 揃った行を緑にする（従来動作）
       for (let r = 0; r < boardSize; r++) {
         let sum = 0;
         let isFull = true;
@@ -949,18 +984,13 @@
           sum += Number(userBoard[r][c]);
         }
         if (isFull && sum === rowRules[r].val) {
-          isAnyCorrect = true;
           for (let c = 0; c < boardSize; c++) {
-            document.getElementById(`cell-${r}-${c}`).classList.add('correct-line');
+            document.getElementById('cell-' + r + '-' + c).classList.add('correct-line');
           }
         }
       }
-
-      if (isAnyCorrect) {
-        document.getElementById('matrix-stats').innerText = '✨ 合計が合っている行を緑色でハイライトしました！';
-      } else {
-        document.getElementById('matrix-stats').innerText = '⚠️ 合計が一致している完全な行がまだありません。';
-      }
+      renderLineStatus();
+      document.getElementById('matrix-stats').innerText = '各ラインの状態を下に表示しました。ズレているラインと交わるマスが直しどころです。';
     }
 
     function checkMatrixClear() {
@@ -1008,7 +1038,8 @@
           }
         }
       } else {
-        document.getElementById('matrix-stats').innerText = '❌ 合計が一致しない場所があります。候補数字を参考に直してみましょう！';
+        document.getElementById('matrix-stats').innerText = '❌ 全部埋まりましたが、ズレているラインがあります。下の状態一覧で「あと◯」のラインを確認してください。';
+        renderLineStatus();
         document.getElementById('clear-banner').hidden = true;
       }
     }
