@@ -242,7 +242,104 @@
       font-size: 0.95rem;
       color: #475569;
     }
-  </style>
+  
+    /* ===== ショートカット早押しクイズ ===== */
+    .quiz-stage { text-align: center; }
+    .quiz-hud {
+      display: flex; justify-content: space-between; gap: 10px;
+      font-size: 0.9rem; font-weight: 700; color: #a9b6cf; margin-bottom: 10px;
+    }
+    .quiz-hud .hud-score { color: #eef3ff; }
+    .quiz-hud .hud-combo.is-hot { color: #fbbf24; }
+    .quiz-timer-track {
+      height: 8px; border-radius: 999px; background: rgba(148,184,255,0.18);
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .quiz-timer-fill {
+      height: 100%; width: 100%;
+      background: linear-gradient(92deg, #22d3ee, #3b82f6, #a855f7);
+      border-radius: 999px;
+    }
+    .quiz-question-label { font-size: 0.85rem; letter-spacing: 0.14em; color: #7dd3fc; font-weight: 800; }
+    .quiz-question {
+      font-size: clamp(26px, 6vw, 38px); font-weight: 900; color: #eef3ff;
+      margin: 6px 0 4px; line-height: 1.3;
+    }
+    .quiz-sub { color: #a9b6cf; font-size: 0.9rem; margin-bottom: 18px; }
+    .quiz-choices {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      max-width: 520px; margin: 0 auto;
+    }
+    .quiz-choice {
+      padding: 16px 10px; border-radius: 14px; cursor: pointer;
+      background: rgba(255,255,255,0.05); color: #eef3ff;
+      border: 1px solid rgba(148,184,255,0.35);
+      font-size: 1.05rem; font-weight: 800; font-family: inherit;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .quiz-choice:hover { transform: translateY(-2px); border-color: #22d3ee; }
+    .quiz-choice.is-correct { background: rgba(34,197,94,0.25); border-color: #22c55e; color: #bbf7d0; }
+    .quiz-choice.is-wrong { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fecaca; }
+    .quiz-choice:disabled { cursor: default; opacity: 0.92; }
+    .quiz-feedback { min-height: 30px; margin-top: 14px; font-weight: 800; color: #e6edf7; }
+    .quiz-feedback .desc { display: block; font-weight: 600; color: #a9b6cf; font-size: 0.88rem; margin-top: 4px; }
+    .quiz-result { text-align: center; }
+    .quiz-result .big-score { font-size: 44px; font-weight: 900; color: #eef3ff; line-height: 1.1; }
+    .quiz-review { text-align: left; max-width: 520px; margin: 16px auto 0; display: grid; gap: 8px; }
+    .quiz-review .result-item {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(148,184,255,0.2);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; color: #dbe6f7;
+    }
+    .quiz-review .result-item span { color: #8fa3c4; font-size: 0.8rem; }
+    @media (max-width: 520px) { .quiz-choices { grid-template-columns: 1fr; } }
+
+    /* ===== DX LAB ダークテーマ（このページ専用） ===== */
+    body { background: #05070d; color: #e6edf7; }
+    .site-header {
+      background: rgba(5,7,13,0.92); border-bottom: 1px solid rgba(148,184,255,0.16);
+    }
+    .article-back { color: #a9b6cf; }
+    main.container h1 {
+      background: linear-gradient(92deg, #22d3ee, #60a5fa, #c084fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-weight: 900;
+    }
+    .game-section {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(148,184,255,0.22);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .tab-btn { background: rgba(255,255,255,0.05); color: #a9b6cf; border: 1px solid rgba(148,184,255,0.3); }
+    .tab-btn.active {
+      background: linear-gradient(92deg, #22d3ee, #3b82f6, #a855f7); color: #fff; border-color: transparent;
+    }
+    .display-box { background: rgba(255,255,255,0.04); color: #eef3ff; border-color: rgba(148,184,255,0.25); }
+    .action-btn {
+      background: linear-gradient(92deg, #22d3ee, #3b82f6, #a855f7);
+      border-radius: 999px; border: none;
+      box-shadow: 0 10px 26px rgba(59,130,246,0.35);
+    }
+    .stats { color: #a9b6cf; }
+    .rank-badge {
+      background: linear-gradient(92deg, #22d3ee, #3b82f6, #a855f7); color: #fff;
+      border-radius: 999px;
+    }
+    .level-btn { background: rgba(255,255,255,0.05); color: #a9b6cf; border: 1px solid rgba(148,184,255,0.3); }
+    .level-btn.active { background: linear-gradient(92deg, #22d3ee, #3b82f6, #a855f7); color: #fff; border-color: transparent; }
+    .rule-hint { background: rgba(34,211,238,0.08); border-color: rgba(34,211,238,0.35); color: #c9dcf5; }
+    .matrix-cell { background: #0d1526; border-color: #2b4470; color: #e6edf7; }
+    .matrix-cell.selected { border-color: #f59e0b; background-color: rgba(245,158,11,0.2); }
+    .matrix-cell.fixed { background-color: #16233d; color: #7dd3fc; }
+    .matrix-cell.correct-line { background-color: rgba(34,197,94,0.3) !important; border-color: #22c55e !important; }
+    .matrix-cell.target-header { background: #16294d; color: #9fc2ff; border-color: #22345c; }
+    .matrix-cell.corner { background: #0a1120; border-color: #22345c; color: #38bdf8; }
+    .candidate-box { background: rgba(34,211,238,0.08); border-color: rgba(34,211,238,0.4); color: #a5e3ff; }
+    .key-btn { background: rgba(255,255,255,0.05); border-color: rgba(125,211,252,0.5); color: #7dd3fc; }
+    .key-btn:active { background: #0284c7; color: #fff; }
+    #hint-btn { background: linear-gradient(92deg, #f59e0b, #f97316) !important; }
+    #check-btn { background: linear-gradient(92deg, #10b981, #059669) !important; }
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -256,22 +353,30 @@
 
     <div class="game-section">
       <div class="game-tab">
-        <button class="tab-btn active" onclick="switchGame('typing')">PC: ショートカットタイピング</button>
-        <button class="tab-btn" onclick="switchGame('matrix')">スマホ: ロジック・マトリクス</button>
+        <button class="tab-btn active" onclick="switchGame('typing')">ショートカット早押し</button>
+        <button class="tab-btn" onclick="switchGame('matrix')">ロジック・マトリクス</button>
       </div>
 
-      <!-- PC向けタイピングゲーム -->
+      <!-- ショートカット早押しクイズ -->
       <div id="typing-game" class="game-container active">
-        <div class="timer-bar-container">
-          <span>全体残り時間: <span id="global-timer">50</span>s</span>
-          <span>1問残り時間: <span id="question-timer">10</span>s</span>
+        <div class="quiz-stage" id="quiz-stage">
+          <div class="quiz-hud">
+            <span id="quiz-progress">全10問</span>
+            <span class="hud-combo" id="quiz-combo">コンボ ×1.0</span>
+            <span class="hud-score" id="quiz-score">0点</span>
+          </div>
+          <div class="quiz-timer-track"><div class="quiz-timer-fill" id="quiz-timer-fill"></div></div>
+          <div class="quiz-question-label">この操作のショートカットは？</div>
+          <div class="quiz-question" id="quiz-question">ショートカット早押し</div>
+          <p class="quiz-sub" id="quiz-sub">4つの選択肢から正しいキー操作を選んでください。PCでは実際のキーを押しても回答できます。1問10秒、連続正解でコンボ倍率アップ。</p>
+          <div class="quiz-choices" id="quiz-choices"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <button id="type-start-btn" class="action-btn" onclick="startQuiz()">ゲームスタート</button>
+          <div class="stats" id="quiz-best"></div>
         </div>
-        <div id="type-prompt" class="display-box">「ゲームスタート」を押してください</div>
-        <button id="type-start-btn" class="action-btn" onclick="startTypingGame()">ゲームスタート</button>
-        <div id="type-stats" class="stats"></div>
       </div>
 
-      <!-- スマホ向けロジック・マトリクス -->
+<!-- スマホ向けロジック・マトリクス -->
       <div id="matrix-game" class="game-container">
         <!-- 難易度選択 -->
         <div class="level-selector">
@@ -322,202 +427,189 @@
     }
 
     // ==========================================
-    // 1. PC用 ショートカットタイピング（誤操作完全防止強化）
+        // ==========================================
+    // 1. ショートカット早押しクイズ
     // ==========================================
-    const allShortcuts = [
-      { cat: 'PC基本', name: 'コピー', mod: 'ctrl', key: 'c', label: 'Ctrl + C', desc: '選択した項目をコピーする' },
-      { cat: 'PC基本', name: '貼り付け', mod: 'ctrl', key: 'v', label: 'Ctrl + V', desc: 'コピーした項目を貼り付ける' },
-      { cat: 'PC基本', name: '切り取り', mod: 'ctrl', key: 'x', label: 'Ctrl + X', desc: '選択した項目を切り取る' },
-      { cat: 'PC基本', name: '元に戻す', mod: 'ctrl', key: 'z', label: 'Ctrl + Z', desc: '直前の操作を取り消す' },
-      { cat: 'PC基本', name: 'やり直し', mod: 'ctrl', key: 'y', label: 'Ctrl + Y', desc: '取り消した操作をやり直す' },
-      { cat: 'PC基本', name: 'すべて選択', mod: 'ctrl', key: 'a', label: 'Ctrl + A', desc: '画面内の項目をすべて選択する' },
-      { cat: 'PC基本', name: '保存', mod: 'ctrl', key: 's', label: 'Ctrl + S', desc: 'ファイルを上書き保存する' },
-      { cat: 'PC基本', name: '検索', mod: 'ctrl', key: 'f', label: 'Ctrl + F', desc: '文字検索ウィンドウを開く' },
-      { cat: 'PC基本', name: '置換', mod: 'ctrl', key: 'h', label: 'Ctrl + H', desc: '文字置換ウィンドウを開く' },
-      { cat: 'PC基本', name: '印刷', mod: 'ctrl', key: 'p', label: 'Ctrl + P', desc: '印刷ダイアログを開く' },
-      { cat: 'PC基本', name: '太字', mod: 'ctrl', key: 'b', label: 'Ctrl + B', desc: 'テキストを太字にする' },
-      { cat: 'PC基本', name: '斜体', mod: 'ctrl', key: 'i', label: 'Ctrl + I', desc: 'テキストを斜体にする' },
-      { cat: 'PC基本', name: '下線', mod: 'ctrl', key: 'u', label: 'Ctrl + U', desc: 'テキストに下線を引く' },
-      { cat: 'PC基本', name: '新規作成', mod: 'ctrl', key: 'n', label: 'Ctrl + N', desc: '新規ファイルを開く' },
-      { cat: 'PC基本', name: '開く', mod: 'ctrl', key: 'o', label: 'Ctrl + O', desc: 'ファイルを開くダイアログを表示' },
-      { cat: 'PC基本', name: 'ウィンドウを閉じる', mod: 'ctrl', key: 'w', label: 'Ctrl + W', desc: 'アクティブ画面を閉じる' },
-      { cat: 'PC基本', name: '名前を付けて保存', mod: 'none', key: 'f12', label: 'F12', desc: '別名保存ダイアログを表示' },
-      { cat: 'PC基本', name: '画面更新', mod: 'none', key: 'f5', label: 'F5', desc: '表示内容を最新に更新する' },
-      { cat: 'Excel', name: 'セルの編集', mod: 'none', key: 'f2', label: 'F2', desc: '選択セルを編集モードにする' },
-      { cat: 'Excel', name: '直前操作の繰り返し', mod: 'none', key: 'f4', label: 'F4', desc: '直前の操作を再実行する' },
-      { cat: 'Excel', name: '上のセルを複写', mod: 'ctrl', key: 'd', label: 'Ctrl + D', desc: '上のセル内容を入力する' },
-      { cat: 'Excel', name: '左のセルを複写', mod: 'ctrl', key: 'r', label: 'Ctrl + R', desc: '左のセル内容を入力する' },
-      { cat: 'Excel', name: 'ハイパーリンク挿入', mod: 'ctrl', key: 'k', label: 'Ctrl + K', desc: 'リンク設定画面を開く' },
-      { cat: 'Excel', name: 'テーブル作成', mod: 'ctrl', key: 't', label: 'Ctrl + T', desc: '表データ枠を作成する' },
-      { cat: 'Excel', name: '今日の日付入力', mod: 'ctrl', key: ';', label: 'Ctrl + ;', desc: '本日の日付を挿入する' },
-      { cat: 'Excel', name: '現在の時刻入力', mod: 'ctrl', key: ':', label: 'Ctrl + :', desc: '現在時刻を挿入する' },
-      { cat: 'ブラウザ', name: '新しいタブ', mod: 'ctrl', key: 't', label: 'Ctrl + T', desc: '新しいタブを開く' },
-      { cat: 'ブラウザ', name: '閲覧履歴', mod: 'ctrl', key: 'h', label: 'Ctrl + H', desc: '履歴ページを開く' },
-      { cat: 'ブラウザ', name: 'ダウンロード履歴', mod: 'ctrl', key: 'j', label: 'Ctrl + J', desc: 'ダウンロード画面を開く' },
-      { cat: 'ブラウザ', name: 'ブックマーク追加', mod: 'ctrl', key: 'd', label: 'Ctrl + D', desc: 'ページをブックマークに登録' },
-      { cat: 'ブラウザ', name: 'アドレスバー選択', mod: 'ctrl', key: 'l', label: 'Ctrl + L', desc: 'URL入力欄にフォーカス' }
+    const QUIZ_POOL = [
+      { label: 'コピー', combo: 'Ctrl + C', keys: { ctrl: true, key: 'c' }, desc: '選んだ文字やファイルを複写します。' },
+      { label: '貼り付け', combo: 'Ctrl + V', keys: { ctrl: true, key: 'v' }, desc: 'コピー・切り取りした内容を貼ります。' },
+      { label: '切り取り', combo: 'Ctrl + X', keys: { ctrl: true, key: 'x' }, desc: '選んだ内容を切り取って移動できる状態にします。' },
+      { label: 'すべて選択', combo: 'Ctrl + A', keys: { ctrl: true, key: 'a' }, desc: '画面内の文字やファイルを全部選びます。' },
+      { label: '上書き保存', combo: 'Ctrl + S', keys: { ctrl: true, key: 's' }, desc: '作業中のファイルを保存します。こまめに押すのが事故防止。' },
+      { label: '元に戻す', combo: 'Ctrl + Z', keys: { ctrl: true, key: 'z' }, desc: '直前の操作を取り消します。間違えたらまずこれ。' },
+      { label: 'やり直し（元に戻すの取消）', combo: 'Ctrl + Y', keys: { ctrl: true, key: 'y' }, desc: 'Ctrl + Z で戻しすぎたときに進め直します。' },
+      { label: '文字を検索', combo: 'Ctrl + F', keys: { ctrl: true, key: 'f' }, desc: 'ページや文書の中から言葉を探します。' },
+      { label: '置換', combo: 'Ctrl + H', keys: { ctrl: true, key: 'h' }, desc: 'ある言葉を別の言葉にまとめて置き換えます（Excel・Word等）。' },
+      { label: '印刷', combo: 'Ctrl + P', keys: { ctrl: true, key: 'p' }, desc: '印刷プレビューを開きます。' },
+      { label: '太字にする', combo: 'Ctrl + B', keys: { ctrl: true, key: 'b' }, desc: '選んだ文字を太字にします。' },
+      { label: 'アプリ・ウィンドウの切り替え', combo: 'Alt + Tab', keys: { alt: true, key: 'tab' }, desc: '開いているアプリをキーボードで切り替えます。' },
+      { label: 'タスクマネージャー', combo: 'Ctrl + Shift + Esc', keys: { ctrl: true, shift: true, key: 'escape' }, desc: '固まったアプリの強制終了などに使います。' },
+      { label: 'エクスプローラーを開く', combo: 'Win + E', keys: { meta: true, key: 'e' }, desc: 'フォルダの画面をすぐ開けます。' },
+      { label: 'デスクトップを表示', combo: 'Win + D', keys: { meta: true, key: 'd' }, desc: '開いている画面を全部最小化します。もう一度押すと戻ります。' },
+      { label: 'PCをロック', combo: 'Win + L', keys: { meta: true, key: 'l' }, desc: '席を離れるときの必須操作。画面をロックします。' },
+      { label: 'スクリーンショット（範囲指定）', combo: 'Win + Shift + S', keys: { meta: true, shift: true, key: 's' }, desc: '画面の一部を切り取って貼り付けできます。資料作りの定番。' },
+      { label: 'ファイル名の変更', combo: 'F2', keys: { key: 'f2' }, desc: '選んだファイルやフォルダの名前を変えます。' },
+      { label: '最新の状態に更新', combo: 'F5', keys: { key: 'f5' }, desc: 'ブラウザやフォルダの表示を読み込み直します。' },
+      { label: 'タブを閉じる', combo: 'Ctrl + W', keys: { ctrl: true, key: 'w' }, desc: 'ブラウザやアプリの今のタブを閉じます。' }
     ];
+    const QUIZ_COUNT = 10;
+    const QUIZ_TIME = 10;
+    let quizList = [], quizIndex = 0, quizScore = 0, quizCombo = 0, quizMaxCombo = 0;
+    let quizCorrect = 0, quizTimer = null, quizTimeLeft = QUIZ_TIME, quizLock = false, quizHistory = [];
 
-    let currentQuestions = [];
-    let qIndex = 0;
-    let globalTimeLeft = 50;
-    let questionTimeLeft = 10;
-    let globalTimerId = null;
-    let questionTimerId = null;
-    let isTypingRunning = false;
-    let missCount = 0;
-    let correctCount = 0;
-    let playedHistory = [];
+    function quizBest() {
+      const v = parseInt(localStorage.getItem('dx_quiz_best') || '0', 10);
+      document.getElementById('quiz-best').textContent = v > 0 ? 'ベストスコア: ' + v + '点' : '';
+      return v;
+    }
+    quizBest();
 
-    function startTypingGame() {
-      currentQuestions = [...allShortcuts].sort(() => Math.random() - 0.5).slice(0, 10);
-      qIndex = 0;
-      missCount = 0;
-      correctCount = 0;
-      globalTimeLeft = 50;
-      isTypingRunning = true;
-      playedHistory = [];
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
 
+    function startQuiz() {
+      quizList = shuffle(QUIZ_POOL).slice(0, QUIZ_COUNT);
+      quizIndex = 0; quizScore = 0; quizCombo = 0; quizMaxCombo = 0; quizCorrect = 0; quizHistory = [];
       document.getElementById('type-start-btn').style.display = 'none';
-      document.getElementById('type-stats').innerText = '';
-
-      startTimers();
-      nextTypingQuestion();
+      nextQuizQuestion();
     }
 
-    function startTimers() {
-      clearInterval(globalTimerId);
-      clearInterval(questionTimerId);
-
-      document.getElementById('global-timer').innerText = globalTimeLeft;
-      globalTimerId = setInterval(() => {
-        globalTimeLeft--;
-        document.getElementById('global-timer').innerText = globalTimeLeft;
-        if (globalTimeLeft <= 0) {
-          finishTypingGame('時間切れ！');
-        }
-      }, 1000);
-    }
-
-    function resetQuestionTimer() {
-      clearInterval(questionTimerId);
-      questionTimeLeft = 10;
-      document.getElementById('question-timer').innerText = questionTimeLeft;
-
-      questionTimerId = setInterval(() => {
-        questionTimeLeft--;
-        document.getElementById('question-timer').innerText = questionTimeLeft;
-        if (questionTimeLeft <= 0) {
-          missCount++;
-          showMissEffect();
-          playedHistory.push({ q: currentQuestions[qIndex], success: false });
-          qIndex++;
-          nextTypingQuestion();
-        }
-      }, 1000);
-    }
-
-    function nextTypingQuestion() {
-      if (qIndex >= currentQuestions.length) {
-        finishTypingGame('全問終了！');
-        return;
-      }
-      resetQuestionTimer();
-      const q = currentQuestions[qIndex];
-      
-      let modText = '【修飾キーなし】';
-      if (q.mod === 'ctrl') modText = '【Ctrl キーを使用】';
-      if (q.mod === 'alt') modText = '【Alt キーを使用】';
-
-      document.getElementById('type-prompt').innerHTML = `
-        <span class="category-badge">${q.cat}</span><br>
-        【${q.name}】のショートカットを入力<br>
-        <span class="modifier-hint">${modText}</span>
-      `;
-      document.getElementById('type-stats').innerText = `進捗: ${qIndex + 1} / ${currentQuestions.length} | ミス: ${missCount}`;
-    }
-
-    function showMissEffect() {
-      const box = document.getElementById('type-prompt');
-      box.classList.add('miss');
-      setTimeout(() => box.classList.remove('miss'), 300);
-    }
-
-    // イベント捕捉の共通関数（keydown, keyupともにブラウザショートカットを徹底停止）
-    function handleKeyEvent(e) {
-      if (!isTypingRunning) return;
-
-      if (e.ctrlKey || e.metaKey || e.altKey || e.key.startsWith('F')) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-
-      if (e.type !== 'keydown') return;
-
-      const q = currentQuestions[qIndex];
-      const pressedKey = e.key.toLowerCase();
-
-      let modMatch = false;
-      if (q.mod === 'ctrl' && (e.ctrlKey || e.metaKey)) modMatch = true;
-      if (q.mod === 'alt' && e.altKey) modMatch = true;
-      if (q.mod === 'none' && !e.ctrlKey && !e.metaKey && !e.altKey) modMatch = true;
-
-      if (['control', 'meta', 'alt', 'shift'].includes(pressedKey)) return;
-
-      if (modMatch && pressedKey === q.key.toLowerCase()) {
-        correctCount++;
-        playedHistory.push({ q: q, success: true });
-        qIndex++;
-        nextTypingQuestion();
-      } else {
-        missCount++;
-        showMissEffect();
-        document.getElementById('type-stats').innerText = `進捗: ${qIndex + 1} / ${currentQuestions.length} | ミス: ${missCount}`;
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyEvent, true);
-    window.addEventListener('keyup', handleKeyEvent, true);
-
-    function finishTypingGame(reason) {
-      isTypingRunning = false;
-      clearInterval(globalTimerId);
-      clearInterval(questionTimerId);
-
-      const timeUsed = 50 - globalTimeLeft;
-      let score = (correctCount * 10) - (missCount * 3) + (globalTimeLeft * 0.5);
-      let rank = 'D';
-      if (score >= 90) rank = 'S';
-      else if (score >= 75) rank = 'A';
-      else if (score >= 55) rank = 'B';
-      else if (score >= 35) rank = 'C';
-
-      let resultHtml = `
-        ${reason}<br>
-        <div class="rank-badge">ランク: ${rank}</div>
-        正解数: ${correctCount} / 10 | ミス: ${missCount}回<br>
-        タイム: ${timeUsed}秒
-
-        <div class="result-list">
-          <strong>【出題されたショートカット一覧】</strong>
-      `;
-
-      playedHistory.forEach(item => {
-        resultHtml += `
-          <div class="result-item">
-            ${item.success ? '✅' : '❌'} <strong>${item.q.label}</strong> : ${item.q.name}<br>
-            <span style="color:#64748b; font-size:0.8rem;">${item.q.desc}</span>
-          </div>
-        `;
+    function nextQuizQuestion() {
+      if (quizIndex >= quizList.length) { finishQuiz(); return; }
+      quizLock = false;
+      const q = quizList[quizIndex];
+      document.getElementById('quiz-progress').textContent = '第' + (quizIndex + 1) + '問 / ' + quizList.length;
+      document.getElementById('quiz-question').textContent = '「' + q.label + '」';
+      document.getElementById('quiz-sub').textContent = '正しいキー操作を選んでください（PCはキー入力でもOK）';
+      document.getElementById('quiz-feedback').innerHTML = '';
+      updateQuizHud();
+      const wrongs = shuffle(QUIZ_POOL.filter(x => x.combo !== q.combo)).slice(0, 3);
+      const choices = shuffle([q].concat(wrongs));
+      const box = document.getElementById('quiz-choices');
+      box.innerHTML = '';
+      choices.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'quiz-choice';
+        b.textContent = c.combo;
+        b.onclick = () => answerQuiz(c.combo, b);
+        box.appendChild(b);
       });
-
-      resultHtml += `</div>`;
-
-      document.getElementById('type-prompt').innerHTML = resultHtml;
-      document.getElementById('type-start-btn').style.display = 'inline-block';
-      document.getElementById('type-start-btn').innerText = 'もう一度挑戦';
+      startQuizTimer();
     }
 
+    function updateQuizHud() {
+      document.getElementById('quiz-score').textContent = quizScore + '点';
+      const mult = Math.min(3, 1 + 0.2 * quizCombo);
+      const comboEl = document.getElementById('quiz-combo');
+      comboEl.textContent = 'コンボ ×' + mult.toFixed(1);
+      comboEl.classList.toggle('is-hot', quizCombo >= 3);
+    }
+
+    function startQuizTimer() {
+      clearInterval(quizTimer);
+      quizTimeLeft = QUIZ_TIME;
+      const fill = document.getElementById('quiz-timer-fill');
+      fill.style.width = '100%';
+      quizTimer = setInterval(() => {
+        quizTimeLeft = Math.max(0, quizTimeLeft - 0.1);
+        fill.style.width = (quizTimeLeft / QUIZ_TIME * 100) + '%';
+        if (quizTimeLeft <= 0) { clearInterval(quizTimer); answerQuiz(null, null); }
+      }, 100);
+    }
+
+    function answerQuiz(combo, btn) {
+      if (quizLock) return;
+      quizLock = true;
+      clearInterval(quizTimer);
+      const q = quizList[quizIndex];
+      const correct = combo === q.combo;
+      document.querySelectorAll('.quiz-choice').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === q.combo) b.classList.add('is-correct');
+        else if (b === btn) b.classList.add('is-wrong');
+      });
+      let gained = 0;
+      if (correct) {
+        quizCombo++;
+        quizMaxCombo = Math.max(quizMaxCombo, quizCombo);
+        const mult = Math.min(3, 1 + 0.2 * (quizCombo - 1));
+        gained = Math.round(100 * mult) + Math.round(quizTimeLeft) * 5;
+        quizScore += gained;
+        quizCorrect++;
+      } else {
+        quizCombo = 0;
+      }
+      quizHistory.push({ q: q, success: correct });
+      updateQuizHud();
+      const fb = document.getElementById('quiz-feedback');
+      fb.innerHTML = (correct ? '正解！ +' + gained + '点' : (combo === null ? '時間切れ…' : '残念…') + ' 正解は ' + q.combo) +
+        '<span class="desc">' + q.desc + '</span>';
+      quizIndex++;
+      setTimeout(nextQuizQuestion, 1300);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('typing-game').classList.contains('active')) return;
+      if (quizLock || quizIndex >= quizList.length || document.getElementById('type-start-btn').style.display !== 'none') return;
+      const k = e.key.toLowerCase();
+      if (['control', 'alt', 'shift', 'meta'].includes(k)) return;
+      const q = quizList[quizIndex];
+      if (!q) return;
+      const match = (e.ctrlKey === !!q.keys.ctrl) && (e.altKey === !!q.keys.alt) &&
+        (e.shiftKey === !!q.keys.shift) && (e.metaKey === !!q.keys.meta) && (k === q.keys.key);
+      const btns = document.querySelectorAll('.quiz-choice');
+      if (match) {
+        e.preventDefault();
+        btns.forEach(b => { if (b.textContent === q.combo) answerQuiz(q.combo, b); });
+      } else if (e.ctrlKey || e.altKey || e.metaKey || k.startsWith('f')) {
+        // 間違ったキー操作も回答として扱う（対応する選択肢があればそれを選んだことにする）
+        const pressed = [];
+        if (e.ctrlKey) pressed.push('Ctrl');
+        if (e.altKey) pressed.push('Alt');
+        if (e.metaKey) pressed.push('Win');
+        if (e.shiftKey) pressed.push('Shift');
+        const keyName = k === 'escape' ? 'Esc' : (k === 'tab' ? 'Tab' : k.length === 1 ? k.toUpperCase() : k.toUpperCase());
+        pressed.push(keyName);
+        const comboStr = pressed.join(' + ');
+        let found = null;
+        btns.forEach(b => { if (b.textContent === comboStr) found = b; });
+        if (found) { e.preventDefault(); answerQuiz(comboStr, found); }
+      }
+    });
+
+    function finishQuiz() {
+      clearInterval(quizTimer);
+      const rank = quizScore >= 2200 ? 'S' : quizScore >= 1700 ? 'A' : quizScore >= 1100 ? 'B' : 'C';
+      const prevBest = quizBest();
+      const isRecord = quizScore > prevBest;
+      if (isRecord) localStorage.setItem('dx_quiz_best', String(quizScore));
+      document.getElementById('quiz-progress').textContent = '結果';
+      document.getElementById('quiz-question').textContent = 'ランク ' + rank;
+      document.getElementById('quiz-sub').textContent =
+        '正解 ' + quizCorrect + ' / ' + quizList.length + '問 ・ 最大コンボ ' + quizMaxCombo +
+        (isRecord ? ' ・ ベスト更新！' : '');
+      document.getElementById('quiz-choices').innerHTML =
+        '<div class="quiz-result" style="grid-column: 1 / -1;"><div class="big-score">' + quizScore + '点</div></div>';
+      let review = '<div class="quiz-review" style="grid-column: 1 / -1;">';
+      quizHistory.forEach(item => {
+        review += '<div class="result-item">' + (item.success ? '✅' : '❌') + ' <strong>' + item.q.combo + '</strong> : ' +
+          item.q.label + '<br><span>' + item.q.desc + '</span></div>';
+      });
+      review += '</div>';
+      document.getElementById('quiz-choices').innerHTML += review;
+      document.getElementById('quiz-feedback').innerHTML = '';
+      document.getElementById('quiz-timer-fill').style.width = '0%';
+      const startBtn = document.getElementById('type-start-btn');
+      startBtn.style.display = 'inline-block';
+      startBtn.textContent = 'もう一度挑戦';
+      quizBest();
+    }
 
     // ==========================================
     // 2. スマホ用 ロジック・マトリクス（候補アシスト＋斜め合計追加版）
