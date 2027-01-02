@@ -470,11 +470,10 @@
           <button class="action-btn" onclick="initMatrixGame()">もう1問つくる</button>
         </div>
 
-        <div id="candidate-info" class="candidate-box">マスをタップすると、入力候補の数字が表示されます</div>
-        <div id="line-status" class="line-status"></div>
-
-        <!-- テンキーパッド -->
+        <!-- テンキーパッド（盤面のすぐ下に置き、往復をなくす） -->
         <div class="keypad" id="matrix-keypad"></div>
+
+        <div id="candidate-info" class="candidate-box">マスをタップすると、入力候補の数字が表示されます</div>
 
         <div style="margin-top: 15px;">
           <button id="hint-btn" class="action-btn" style="background:#f59e0b;" onclick="giveMatrixHint()">💡 次の一手ヒント</button>
@@ -483,6 +482,7 @@
 
         <button id="matrix-start-btn" class="action-btn" onclick="initMatrixGame()">パズルを新しく生成</button>
         <div id="matrix-stats" class="stats"></div>
+        <div id="line-status" class="line-status"></div>
       </div>
     </div>
   </main>
