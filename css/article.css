@@ -516,3 +516,103 @@
   background: linear-gradient(180deg, rgba(238, 242, 247, 0) 0%, #eef2f7 100%);
   pointer-events: none;
 }
+
+/* ==========================================================================
+   v6 読みやすさ対策（2027-01-02）
+   進捗バー / 目次 / 見出し直後のリード段落 / 図解カード（stat-figure）
+   ========================================================================== */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 2000;
+  width: 100%; height: 3px;
+  background: linear-gradient(92deg, #22d3ee, #3b82f6, #a855f7);
+  transform: scaleX(0); transform-origin: left;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+.article-content h2 { scroll-margin-top: 84px; }
+
+/* 目次（JSが生成） */
+.article-toc {
+  background: #ffffff;
+  border: 1px solid #dbe6f5;
+  border-left: 5px solid #2563eb;
+  border-radius: 16px;
+  padding: 20px 22px 14px;
+  margin: 0 0 34px;
+}
+.article-toc-title {
+  font-weight: 900; font-size: 15px; color: #0b2a52;
+  margin: 0 0 10px; letter-spacing: 0.08em;
+}
+.article-toc ol { margin: 0; padding-left: 22px; }
+.article-toc li { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; }
+.article-toc a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+.article-toc a:hover { text-decoration: underline; }
+
+/* 見出し直後の段落をリードとして少し強める */
+.article-content h2 + p {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #0b2a52;
+  line-height: 1.8;
+}
+
+/* 図解カード */
+.stat-figure {
+  background: #f4f8ff;
+  border: 1px solid #d7e5fa;
+  border-radius: 18px;
+  padding: 22px 22px 16px;
+  margin: 26px 0 30px;
+}
+.stat-figure figcaption {
+  font-weight: 900; color: #0b2a52; font-size: 16px; margin-bottom: 16px;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: 86px 1fr 58px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.stat-row-label { font-weight: 700; color: #33475e; }
+.stat-bar-track {
+  display: block; height: 16px;
+  background: #e2ebf8; border-radius: 999px; overflow: hidden;
+}
+.stat-bar {
+  display: block; height: 100%;
+  background: linear-gradient(92deg, #22d3ee, #3b82f6);
+  border-radius: 999px;
+}
+.stat-bar.is-under {
+  background: linear-gradient(92deg, #a855f7, #6366f1);
+}
+.stat-bar.is-line {
+  background: transparent;
+  border: 2px dashed #e11d48;
+  height: 12px;
+}
+.stat-row-value { font-weight: 900; color: #0b2a52; text-align: right; }
+.stat-row.is-line .stat-row-label, .stat-row.is-line .stat-row-value { color: #e11d48; }
+.stat-note { font-size: 14px; color: #475569; margin: 6px 0 4px; line-height: 1.7; }
+.stat-versus {
+  display: flex; align-items: center; justify-content: center;
+  gap: 18px; text-align: center; flex-wrap: wrap;
+}
+.stat-versus .stat-cell { min-width: 110px; }
+.stat-versus .stat-cell-label { font-size: 13px; font-weight: 700; color: #64748b; margin-bottom: 4px; }
+.stat-versus .stat-num { font-size: 34px; font-weight: 900; color: #0b2a52; line-height: 1.1; }
+.stat-versus .stat-num small { font-size: 16px; font-weight: 700; }
+.stat-versus .stat-num.is-after { color: #2563eb; }
+.stat-versus .stat-arrow { font-size: 24px; color: #94a3b8; font-weight: 900; }
+.stat-versus .stat-delta {
+  width: 100%; font-size: 14px; font-weight: 800; color: #7c3aed; margin-top: 6px;
+}
+@media (max-width: 640px) {
+  .stat-row { grid-template-columns: 74px 1fr 52px; font-size: 13px; }
+  .stat-versus .stat-num { font-size: 28px; }
+}

@@ -8,7 +8,7 @@
   <title>機関投資家から学んだ「有意水準」とは？Excelでの検証とHTMLで作る簡易Webツール | イセキングのDX日和</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/article.css?v=5">
+  <link rel="stylesheet" href="../css/article.css?v=6">
   <style>
     .tool-box {
       background: #f8fafc;
@@ -141,6 +141,15 @@
           <li><b>5回連続で表：</b>確率約3.1%（えっ…これ本当に仕込みのない普通のコイン？）</li>
         </ul>
 
+        <figure class="stat-figure">
+          <figcaption>連続で表が出る確率（普通のコインの場合）</figcaption>
+          <div class="stat-row"><span class="stat-row-label">2回連続</span><span class="stat-bar-track"><span class="stat-bar" style="width:100%"></span></span><span class="stat-row-value">25%</span></div>
+          <div class="stat-row"><span class="stat-row-label">3回連続</span><span class="stat-bar-track"><span class="stat-bar" style="width:50%"></span></span><span class="stat-row-value">12.5%</span></div>
+          <div class="stat-row is-line"><span class="stat-row-label">判定ライン</span><span class="stat-bar-track"><span class="stat-bar is-line" style="width:20%"></span></span><span class="stat-row-value">5%</span></div>
+          <div class="stat-row"><span class="stat-row-label">5回連続</span><span class="stat-bar-track"><span class="stat-bar is-under" style="width:12.4%"></span></span><span class="stat-row-value">約3.1%</span></div>
+          <p class="stat-note">5回連続（約3.1%）は判定ラインの5%を下回るので、「偶然とは言いにくい」＝有意差ありと判断します。</p>
+        </figure>
+
         <p>3回連続くらいなら「たまたまのラッキー（偶然）」で納得できますが、<b>5回も6回も連続で表が出ると、「いやいや、そのコイン仕掛けがあるでしょ（仕掛けという原因・効果がある）！」</b>と疑いたくなりますよね。</p>
 
         <p>統計学では、この「たまたま起きる確率（＝<b>p値</b>）」が<b>5%未満（0.05未満）</b>になったとき、「偶然とは言い切れない！仕掛け（明確な変更効果）があったんだ！」と判断します。</p>
@@ -174,6 +183,16 @@
           <li><b>旧デザインの満足度：</b>6, 7, 5, 6, 7, 6</li>
           <li><b>新デザインの満足度：</b>8, 9, 7, 8, 9, 8</li>
         </ul>
+
+                <figure class="stat-figure">
+          <figcaption>実例2の平均を比べると（処理時間）</figcaption>
+          <div class="stat-versus">
+            <div class="stat-cell"><div class="stat-cell-label">紙の申請</div><div class="stat-num">15.8<small>分</small></div></div>
+            <div class="stat-arrow">→</div>
+            <div class="stat-cell"><div class="stat-cell-label">電子申請</div><div class="stat-num is-after">10.0<small>分</small></div></div>
+            <div class="stat-delta">平均で約37%短縮。この差が偶然かどうかを、この後の方法で判定します。</div>
+          </div>
+        </figure>
 
         <h2>Excelの関数なら「T.TEST」で一瞬で算出できる</h2>
         <p>入力するデータが手元にあれば、Excelの「T.TEST」という関数を使えば一瞬で確率（p値）を計算できます。</p>
@@ -554,6 +573,7 @@ function drawDistributionChart(tValue, df) {
     }
     window.onload = calc;
   <\/script>
+<script src="../js/toc.js"></script>
 </body>
 </html>`;
 
