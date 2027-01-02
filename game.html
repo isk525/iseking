@@ -840,30 +840,41 @@
     }
 
     // 選択マスの入力可能範囲（アシスト）をリアルタイム計算
+    // そのマスに実際に入れられる数字の集合（行・列・斜めの残りと、他の空きマスの最小1/最大5を考慮）
+    function cellCandidates(r, c) {
+      let lo = 1, hi = maxVal;
+      const lines = [];
+      lines.push({ target: rowRules[r].val, cells: Array.from({ length: boardSize }, (_, i) => [r, i]) });
+      lines.push({ target: colRules[c].val, cells: Array.from({ length: boardSize }, (_, i) => [i, c]) });
+      if (r === c) {
+        lines.push({ target: diagRule, cells: Array.from({ length: boardSize }, (_, i) => [i, i]) });
+      }
+      for (const L of lines) {
+        let sumOthers = 0, emptyOthers = 0;
+        L.cells.forEach(([rr, cc]) => {
+          if (rr === r && cc === c) return;
+          if (userBoard[rr][cc] === '') emptyOthers++;
+          else sumOthers += Number(userBoard[rr][cc]);
+        });
+        const rem = L.target - sumOthers; // このマス＋他の空きマスで作るべき合計
+        lo = Math.max(lo, rem - maxVal * emptyOthers);
+        hi = Math.min(hi, rem - 1 * emptyOthers);
+      }
+      const out = [];
+      for (let v = lo; v <= hi; v++) out.push(v);
+      return out;
+    }
+
     function updateCandidateInfo(r, c) {
-      let currentNum = userBoard[r][c] !== '' ? Number(userBoard[r][c]) : 0;
-
-      // 行の残り必要数
-      let rowSum = 0;
-      for (let i = 0; i < boardSize; i++) {
-        if (i !== c && userBoard[r][i] !== '') rowSum += Number(userBoard[r][i]);
+      const cand = cellCandidates(r, c);
+      if (userBoard[r][c] !== '') {
+        document.getElementById('candidate-info').innerText = `💡 選択中 (${r + 1}行 ${c + 1}列): 現在 ${userBoard[r][c]} が入っています`;
+        return;
       }
-      let rowMaxPossible = rowRules[r].val - rowSum;
-
-      // 列の残り必要数
-      let colSum = 0;
-      for (let i = 0; i < boardSize; i++) {
-        if (i !== r && userBoard[i][c] !== '') colSum += Number(userBoard[i][c]);
-      }
-      let colMaxPossible = colRules[c].val - colSum;
-
-      let maxAllowed = Math.min(rowMaxPossible, colMaxPossible, maxVal);
-      let minAllowed = 1;
-
-      if (maxAllowed < 1) {
-        document.getElementById('candidate-info').innerText = `⚠️ 選択中のマス: 行または列の合計を超算しています！数を減らしてください。`;
+      if (cand.length === 0) {
+        document.getElementById('candidate-info').innerText = `⚠️ 選択中 (${r + 1}行 ${c + 1}列): このマスに入る数字がありません。行・列・斜めのどこか手前で数字がズレています。`;
       } else {
-        document.getElementById('candidate-info').innerText = `💡 選択中 (${r + 1}行 ${c + 1}列): 入力可能な候補は 【 ${minAllowed} 〜 ${maxAllowed} 】 です`;
+        document.getElementById('candidate-info').innerText = `💡 選択中 (${r + 1}行 ${c + 1}列): 入力可能な候補は 【 ${cand.join(', ')} 】 です`;
       }
     }
 
@@ -873,6 +884,91 @@
       renderMatrixBoard();
       updateCandidateInfo(selectedCell.r, selectedCell.c);
       checkMatrixClear();
+    }
+
+    function matrixLines() {
+      const lines = [];
+      for (let r = 0; r < boardSize; r++) {
+        const cells = [];
+        for (let c = 0; c < boardSize; c++) cells.push({ r: r, c: c });
+        lines.push({ kind: 'row', idx: r, label: (r + 1) + '行目', cells: cells, target: rowRules[r].val });
+      }
+      for (let c = 0; c < boardSize; c++) {
+        const cells = [];
+        for (let r = 0; r < boardSize; r++) cells.push({ r: r, c: c });
+        lines.push({ kind: 'col', idx: c, label: (c + 1) + '列目', cells: cells, target: colRules[c].val });
+      }
+      const dcells = [];
+      for (let i = 0; i < boardSize; i++) dcells.push({ r: i, c: i });
+      lines.push({ kind: 'diag', idx: 0, label: '斜め', cells: dcells, target: diagRule });
+      return lines.map(L => {
+        let sum = 0;
+        const empty = [];
+        L.cells.forEach(p => {
+          if (userBoard[p.r][p.c] === '') empty.push(p);
+          else sum += Number(userBoard[p.r][p.c]);
+        });
+        return Object.assign({}, L, { sum: sum, empty: empty });
+      });
+    }
+
+    function flashCell(r, c) {
+      const el = document.getElementById('cell-' + r + '-' + c);
+      if (el) el.classList.add('hint-flash');
+    }
+
+    function giveMatrixHint() {
+      const info = document.getElementById('candidate-info');
+      // 0) 候補がゼロのマス（＝どこかでズレている）を先に知らせる
+      for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+          if (userBoard[r][c] !== '') continue;
+          if (fixedCells.some(f => f.r === r && f.c === c)) continue;
+          if (cellCandidates(r, c).length === 0) {
+            selectCell(r, c);
+            flashCell(r, c);
+            info.innerText = '⚠️ 光っているマス（' + (r + 1) + '行 ' + (c + 1) + '列）に入る数字がもうありません。このマスを通る行・列・斜めのどこか手前で数字がズレています。「行・列のチェック」でズレているラインを探してください。';
+            return;
+          }
+        }
+      }
+      const lines = matrixLines();
+      // 1) あと1マスで確定するライン
+      for (const L of lines) {
+        if (L.empty.length === 1) {
+          const p = L.empty[0];
+          const need = L.target - L.sum;
+          if (need >= 1 && need <= maxVal) {
+            selectCell(p.r, p.c);
+            flashCell(p.r, p.c);
+            info.innerText = '💡 次の一手: ' + L.label + 'はあと1マス。合計 ' + L.target + ' − 入っている数字 ' + L.sum +
+              ' ＝ 残り ' + need + '。光っているマス（' + (p.r + 1) + '行 ' + (p.c + 1) + '列）に ' + need + ' を入れると' + L.label + 'が揃います。';
+            return;
+          }
+        }
+      }
+      // 2) 本当の候補が一番少ないマス
+      let best = null;
+      for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+          if (userBoard[r][c] !== '') continue;
+          if (fixedCells.some(f => f.r === r && f.c === c)) continue;
+          const cand = cellCandidates(r, c);
+          if (!best || cand.length < best.cand.length) best = { r: r, c: c, cand: cand };
+        }
+      }
+      if (best) {
+        selectCell(best.r, best.c);
+        flashCell(best.r, best.c);
+        if (best.cand.length === 1) {
+          info.innerText = '💡 次の一手: 光っているマス（' + (best.r + 1) + '行 ' + (best.c + 1) + '列）の候補は ' + best.cand[0] + ' だけです。行・列・斜め全部で絞ると、これしか入りません。';
+        } else {
+          info.innerText = '💡 次の一手: 今は確定できるマスがありません。候補が一番少ないのは光っているマス（' + (best.r + 1) + '行 ' + (best.c + 1) +
+            '列）で、候補は 【 ' + best.cand.join(', ') + ' 】 です。こういうマスから試すのが定石です。';
+        }
+        return;
+      }
+      info.innerText = '空きマスがありません。行・列チェックで確認してみましょう。';
     }
 
     function matrixLines() {
