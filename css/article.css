@@ -592,9 +592,8 @@
   background: linear-gradient(92deg, #a855f7, #6366f1);
 }
 .stat-bar.is-line {
-  background: transparent;
-  border: 2px dashed #e11d48;
-  height: 12px;
+  background: #e11d48;
+  border: none;
 }
 .stat-row-value { font-weight: 900; color: #0b2a52; text-align: right; }
 .stat-row.is-line .stat-row-label, .stat-row.is-line .stat-row-value { color: #e11d48; }
