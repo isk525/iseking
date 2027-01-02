@@ -343,6 +343,44 @@
     @media (max-width: 520px) {
       .tab-btn { font-size: 13px; padding: 10px 6px; white-space: nowrap; }
     }
+
+    /* ===== マトリクス改善（クリア演出・一手ヒント・考え方ガイド） ===== */
+    .clear-banner {
+      margin-top: 16px; text-align: center;
+      background: linear-gradient(135deg, rgba(34,197,94,0.22), rgba(34,211,238,0.16));
+      border: 1px solid rgba(34,197,94,0.6);
+      border-radius: 16px; padding: 20px 16px;
+      animation: clearPop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+    .clear-banner .clear-title { font-size: 30px; font-weight: 900; color: #bbf7d0; }
+    .clear-banner p { color: #d7f5e3; margin: 8px 0 14px; font-size: 0.95rem; }
+    @keyframes clearPop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .matrix-cell.hint-flash { animation: hintFlash 0.8s ease-in-out 3; border-color: #fbbf24 !important; }
+    @keyframes hintFlash {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,0); }
+      50% { box-shadow: 0 0 0 4px rgba(251,191,36,0.75); }
+    }
+    .matrix-cell.target-header.one-away, .matrix-cell.corner.one-away {
+      animation: oneAwayPulse 1.6s ease-in-out infinite;
+      color: #fde68a;
+    }
+    @keyframes oneAwayPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,0); }
+      50% { box-shadow: 0 0 0 3px rgba(251,191,36,0.65); }
+    }
+    .howto-box {
+      margin-top: 10px; text-align: left;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(148,184,255,0.25);
+      border-radius: 12px; padding: 10px 14px;
+      color: #c9dcf5; font-size: 0.88rem; line-height: 1.7;
+    }
+    .howto-box summary { cursor: pointer; font-weight: 800; color: #7dd3fc; }
+    .howto-box ol { margin: 8px 0 4px; padding-left: 20px; }
+    .howto-box li { margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -393,20 +431,38 @@
           <strong>【ルールと解くヒント】</strong><br>
           ・1〜5の数字を入れて、各行・列・<b>斜め（右下枠）</b>の合計値に合わせます。<br>
           ・マスを選択すると、入力可能な<b>候補数字</b>が画面下に自動表示されます！
+          <br>・<b>あと1マス</b>で揃う行・列は、合計マスが黄色く光ります。そこが入れどころです。
         </div>
+
+        <details class="howto-box">
+          <summary>考え方ガイド（どこから入れればいい？）</summary>
+          <ol>
+            <li><b>「あと1マス」の行・列から。</b>合計から残りが自動で決まるので、計算するだけで確定します。光っている合計マスが目印です。</li>
+            <li><b>合計が小さい行・列を優先。</b>入る数字の候補が少なく、絞り込みやすいです。</li>
+            <li><b>候補が少ないマスから埋める。</b>マスを選ぶと下に候補の範囲が出ます。範囲が狭いマスほど決め打ちしやすいです。</li>
+            <li><b>行と列の両方で絞る。</b>「行では残り◯、列では残り△」の両方に入る数字だけが候補です。斜めも同じ1本のラインとして扱います。</li>
+            <li>詰まったら「次の一手ヒント」。理由つきで次に入れるマスを光らせます。</li>
+          </ol>
+        </details>
 
         <div class="board-wrapper">
           <div class="matrix-board" id="matrix-board"></div>
         </div>
 
         <!-- 候補数字アシスト表示領域 -->
+        <div id="clear-banner" class="clear-banner" hidden>
+          <div class="clear-title">🎉 クリア！</div>
+          <p id="clear-detail"></p>
+          <button class="action-btn" onclick="initMatrixGame()">もう1問つくる</button>
+        </div>
+
         <div id="candidate-info" class="candidate-box">マスをタップすると、入力候補の数字が表示されます</div>
 
         <!-- テンキーパッド -->
         <div class="keypad" id="matrix-keypad"></div>
 
         <div style="margin-top: 15px;">
-          <button id="hint-btn" class="action-btn" style="background:#f59e0b;" onclick="giveMatrixHint()">💡 思考のアシストを見る</button>
+          <button id="hint-btn" class="action-btn" style="background:#f59e0b;" onclick="giveMatrixHint()">💡 次の一手ヒント</button>
           <button id="check-btn" class="action-btn" style="background:#10b981;" onclick="checkMatrixLines()">🔍 行・列のチェック</button>
         </div>
 
@@ -639,6 +695,7 @@
       generateConditionPuzzle();
       selectedCell = null;
       document.getElementById('matrix-stats').innerText = '';
+      document.getElementById('clear-banner').hidden = true;
       document.getElementById('candidate-info').innerText = 'マスをタップすると、入力候補の数字が表示されます';
       renderKeypad();
       renderMatrixBoard();
@@ -746,6 +803,18 @@
           board.appendChild(cell);
         }
       }
+      // あと1マスで揃う行・列・斜めの合計マスを光らせる
+      matrixLines().forEach(L => {
+        if (L.empty.length !== 1) return;
+        const need = L.target - L.sum;
+        if (need < 1 || need > maxVal) return;
+        let id = null;
+        if (L.kind === 'row') id = 'cell-' + L.idx + '-' + boardSize;
+        else if (L.kind === 'col') id = 'cell-' + boardSize + '-' + L.idx;
+        else id = 'cell-' + boardSize + '-' + boardSize;
+        const el = document.getElementById(id);
+        if (el) el.classList.add('one-away');
+      });
     }
 
     function selectCell(r, c) {
@@ -790,8 +859,83 @@
       checkMatrixClear();
     }
 
+    function matrixLines() {
+      const lines = [];
+      for (let r = 0; r < boardSize; r++) {
+        const cells = [];
+        for (let c = 0; c < boardSize; c++) cells.push({ r: r, c: c });
+        lines.push({ kind: 'row', idx: r, label: (r + 1) + '行目', cells: cells, target: rowRules[r].val });
+      }
+      for (let c = 0; c < boardSize; c++) {
+        const cells = [];
+        for (let r = 0; r < boardSize; r++) cells.push({ r: r, c: c });
+        lines.push({ kind: 'col', idx: c, label: (c + 1) + '列目', cells: cells, target: colRules[c].val });
+      }
+      const dcells = [];
+      for (let i = 0; i < boardSize; i++) dcells.push({ r: i, c: i });
+      lines.push({ kind: 'diag', idx: 0, label: '斜め', cells: dcells, target: diagRule });
+      return lines.map(L => {
+        let sum = 0;
+        const empty = [];
+        L.cells.forEach(p => {
+          if (userBoard[p.r][p.c] === '') empty.push(p);
+          else sum += Number(userBoard[p.r][p.c]);
+        });
+        return Object.assign({}, L, { sum: sum, empty: empty });
+      });
+    }
+
+    function flashCell(r, c) {
+      const el = document.getElementById('cell-' + r + '-' + c);
+      if (el) el.classList.add('hint-flash');
+    }
+
     function giveMatrixHint() {
-      alert(`💡 思考の観点:\n・グレー枠の初期数字を起点に、その行・列の残り必要数（和 - 既に入力された値）を計算するのが第一歩です。\n・マスを選択すると画面下に候補範囲が表示されるので参考にしてください！`);
+      const info = document.getElementById('candidate-info');
+      const lines = matrixLines();
+      // 1) あと1マスで確定するライン
+      for (const L of lines) {
+        if (L.empty.length === 1) {
+          const p = L.empty[0];
+          const need = L.target - L.sum;
+          if (need >= 1 && need <= maxVal) {
+            selectCell(p.r, p.c);
+            flashCell(p.r, p.c);
+            info.innerText = '💡 次の一手: ' + L.label + 'はあと1マス。合計 ' + L.target + ' − 入っている数字 ' + L.sum +
+              ' ＝ 残り ' + need + '。光っているマス（' + (p.r + 1) + '行 ' + (p.c + 1) + '列）に ' + need + ' を入れると' + L.label + 'が揃います。';
+            return;
+          }
+        }
+      }
+      // 2) 候補が1つに絞れるマス / 一番少ないマス
+      let best = null;
+      for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+          if (userBoard[r][c] !== '') continue;
+          if (fixedCells.some(f => f.r === r && f.c === c)) continue;
+          let rowSum = 0, colSum = 0;
+          for (let i = 0; i < boardSize; i++) {
+            if (i !== c && userBoard[r][i] !== '') rowSum += Number(userBoard[r][i]);
+            if (i !== r && userBoard[i][c] !== '') colSum += Number(userBoard[i][c]);
+          }
+          const maxAllowed = Math.min(rowRules[r].val - rowSum, colRules[c].val - colSum, maxVal);
+          if (maxAllowed >= 1 && (!best || maxAllowed < best.maxAllowed)) {
+            best = { r: r, c: c, maxAllowed: maxAllowed };
+          }
+        }
+      }
+      if (best) {
+        selectCell(best.r, best.c);
+        flashCell(best.r, best.c);
+        if (best.maxAllowed === 1) {
+          info.innerText = '💡 次の一手: 光っているマス（' + (best.r + 1) + '行 ' + (best.c + 1) + '列）は、行と列の両方から候補が 1 だけに絞られています。1 を入れてみましょう。';
+        } else {
+          info.innerText = '💡 次の一手: 今は確定できるマスがありません。候補が一番少ないのは光っているマス（' + (best.r + 1) + '行 ' + (best.c + 1) +
+            '列）で、候補は 1〜' + best.maxAllowed + ' です。こういうマスから試すのが定石です。';
+        }
+        return;
+      }
+      info.innerText = '空きマスがありません。行・列チェックで確認してみましょう。';
     }
 
     function checkMatrixLines() {
@@ -855,8 +999,17 @@
 
       if (isCorrect) {
         document.getElementById('matrix-stats').innerText = '🎉 クリア！すべての和を正確に一致させました！';
+        const levelName = boardSize === 3 ? '初級 (3x3)' : boardSize === 4 ? '中級 (4x4)' : '上級 (5x5)';
+        document.getElementById('clear-detail').innerText = levelName + ' をクリアしました。すべての行・列・斜めの合計が一致しています。';
+        document.getElementById('clear-banner').hidden = false;
+        for (let r2 = 0; r2 < boardSize; r2++) {
+          for (let c2 = 0; c2 < boardSize; c2++) {
+            document.getElementById('cell-' + r2 + '-' + c2).classList.add('correct-line');
+          }
+        }
       } else {
         document.getElementById('matrix-stats').innerText = '❌ 合計が一致しない場所があります。候補数字を参考に直してみましょう！';
+        document.getElementById('clear-banner').hidden = true;
       }
     }
 
