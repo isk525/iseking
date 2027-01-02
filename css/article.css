@@ -451,3 +451,58 @@
   .mission-box { font-size: 22px; padding: 30px 16px; }
   .article-home-button { min-height: 52px; width: 100%; }
 }
+
+/* ==========================================================================
+   橋渡し v5（2027-01-02）トップのダーク「DX LAB」と記事ページの接続
+   - ヘッダーと記事ヒーロー（タイトル周り）をダーク＋オーロラに
+   - 本文カードは白のまま（読みやすさ優先）
+   - フッターもダークにして上下で挟む
+   ========================================================================== */
+.article-header.site-header {
+  background: rgba(5, 7, 13, 0.92);
+  border-bottom: 1px solid rgba(148, 184, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.article-back { color: #a9b6cf; }
+.article-back:hover { color: #22d3ee; }
+
+.article-hero {
+  background:
+    radial-gradient(620px 300px at 82% -40px, rgba(168, 85, 247, 0.30), transparent 65%),
+    radial-gradient(560px 280px at 8% 20%, rgba(34, 211, 238, 0.18), transparent 62%),
+    linear-gradient(180deg, #070b18 0%, #05070d 92%);
+  border-bottom: 1px solid rgba(148, 184, 255, 0.16);
+}
+.article-hero h1 { color: #eef3ff; }
+.article-subtitle { color: #a9b6cf; }
+.article-category {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #bfdcff;
+}
+.article-category::before { background: #22d3ee; box-shadow: 0 0 10px #22d3ee; }
+.article-meta { color: #7787a3; }
+
+/* 本文エリアの地色を少しだけ暗めに寄せ、段差を弱める */
+.article-page { background: #eef2f7; }
+
+/* 戻るボタンはトップと同じグラデーション */
+.article-home-button {
+  background: linear-gradient(92deg, #22d3ee 0%, #3b82f6 45%, #a855f7 100%);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(59, 130, 246, 0.35);
+}
+.article-home-button:hover {
+  background: linear-gradient(92deg, #22d3ee 0%, #3b82f6 45%, #a855f7 100%);
+  filter: brightness(1.12);
+}
+
+/* フッターもダークで受ける */
+.article-page footer {
+  background: #05070d;
+  border-top: 1px solid rgba(148, 184, 255, 0.16);
+}
+.article-page footer strong { color: #eef3ff; }
+.article-page footer p { color: #a9b6cf; }
+.article-page footer small { color: #7787a3; }
