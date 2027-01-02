@@ -615,3 +615,19 @@
   .stat-row { grid-template-columns: 74px 1fr 52px; font-size: 13px; }
   .stat-versus .stat-num { font-size: 28px; }
 }
+
+/* ==========================================================================
+   v7 占有率の圧縮（2027-01-02）リスト箱とまとめ箱の余白・行間を詰める
+   - li の行間 1.8 → 1.65、項目間隔 10px → 8px
+   - スマホではリスト文字 15.5px、箱の余白を削減（1画面に入る量を増やす）
+   - リード段落は 17.5px → 16.5px に弱める
+   ========================================================================== */
+.article-content li { line-height: 1.65; }
+.article-content ul { gap: 8px; }
+.article-content h2 + p { font-size: 16.5px; line-height: 1.75; }
+@media (max-width: 640px) {
+  .article-content ul { padding: 14px 14px 14px 12px; }
+  .article-content li { font-size: 15.5px; }
+  .article-summary { padding: 18px 16px; margin-bottom: 28px; }
+  .article-summary h2 { margin-bottom: 10px; }
+}
