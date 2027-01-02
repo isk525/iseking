@@ -506,3 +506,13 @@
 .article-page footer strong { color: #eef3ff; }
 .article-page footer p { color: #a9b6cf; }
 .article-page footer small { color: #7787a3; }
+
+/* v5.1: ヒーロー下端を本文エリアの地色へフェードさせ、境目を滑らかにする */
+.article-hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 92px;
+  background: linear-gradient(180deg, rgba(238, 242, 247, 0) 0%, #eef2f7 100%);
+  pointer-events: none;
+}
